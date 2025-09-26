@@ -1,5 +1,6 @@
 import dotenv from "dotenv";
 dotenv.config();
+
 import connectDB from "./config/db.js";
 import User from "./models/User.js";
 import Product from "./models/Product.js";
@@ -8,15 +9,15 @@ const seed = async () => {
   try {
     await connectDB();
 
-    // ✅ Clear old data
+    // Clear old data
     await User.deleteMany();
     await Product.deleteMany();
 
-    // ✅ Create Admin and User
+    // Create Admin and Regular User
     const admin = await User.create({
       name: "Admin User",
       email: "admin@example.com",
-      password: "admin123", // hashed in pre-save hook
+      password: "admin123", // hashed by pre-save hook
       role: "admin",
     });
 
@@ -27,35 +28,39 @@ const seed = async () => {
       role: "user",
     });
 
-    // ✅ Seed Products with images
+    // Seed Products
     const products = await Product.insertMany([
       {
         name: "Chaat",
         description: "Delicious Indian street food with tangy flavors",
         price: 100,
-        image: "/images/chaat.jpg",  // 👈 path in frontend/public/images
+        image: "/images/chaat.jpg",
         countInStock: 20,
       },
       {
         name: "Chai",
-        description: "Hot brreze of heaven",
+        description: "Hot breeze of heaven",
         price: 50,
         image: "/images/chai.jpg",
         countInStock: 15,
       },
-      {   name: "Jalebi",
+      {
+        name: "Jalebi",
         description: "Sweet",
         price: 150,
         image: "/images/jalebi.jpg",
         countInStock: 25,
       },
-      {   name: "Faluda",
+      {
+        name: "Faluda",
         description: "Sweet",
         price: 150,
         image: "/images/ice.jpg",
         countInStock: 25,
-      }, {   name: "Sandwich",
-        description: "Sweet",
+      },
+      {
+        name: "Sandwich",
+        description: "Tasty snack",
         price: 150,
         image: "/images/sandwich.jpg",
         countInStock: 25,
